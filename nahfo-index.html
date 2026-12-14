@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نهفو للسفر والسياحة | وجهتك الأقرب.. وتجربتك الأجمل</title>
+
+  <!-- تحميل خط Cairo من Google Fonts لدعم العربية بوضوح وأناقة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#061120',
+              900: '#0B1F3A',
+              800: '#102C52',
+              700: '#183E70',
+            },
+            turquoise: {
+              600: '#0E9AA7',
+              500: '#14B8A6',
+              400: '#2DD4BF',
+              50: '#F0FDFA',
+            },
+            gold: {
+              500: '#D4AF37',
+              400: '#EAB308',
+              300: '#FACC15',
+              50: '#FEFCE8',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(11, 31, 58, 0.10)',
+            'card-hover': '0 20px 40px -15px rgba(14, 154, 167, 0.18)',
+            'gold-glow': '0 10px 25px -5px rgba(212, 175, 55, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #F8FAFC;
+      color: #0B1F3A;
+      overflow-x: hidden;
+    }
+
+    /* حركة خفيفة ومريحة للعناصر التفاعلية */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* خلفية زخرفية هندسية دقيقة */
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(20, 184, 166, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+        linear-gradient(135deg, #061120 0%, #0B1F3A 55%, #102C52 100%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-turquoise-500 selection:text-white">
+
+  <!-- شريط التنقل العلوي الثابت -->
+  <header id="topNav" class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+
+        <!-- شعار واسم الوكالة -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center p-1 shadow-sm group-hover:scale-105 transition-transform duration-200 border border-gold-500/30 overflow-hidden">
+            <img src="./logo.jpg" alt="شعار نهفو للسفر والسياحة" class="w-full h-full object-contain" />
+          </div>
+          <div class="leading-tight">
+            <span class="block text-base sm:text-lg font-extrabold text-navy-900">نهفو للسفر والسياحة</span>
+            <span class="block text-[11px] font-semibold text-turquoise-600 tracking-wide">NAHFO TRAVEL &amp; TOURISM</span>
+          </div>
+        </a>
+
+        <!-- روابط الأقسام للشاشات المتوسطة والكبيرة -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-700" aria-label="التنقل الرئيسي">
+          <a href="#about" class="hover:text-turquoise-600 transition-colors py-2">من نحن</a>
+          <a href="#services" class="hover:text-turquoise-600 transition-colors py-2">خدماتنا</a>
+          <a href="#why-nahfo" class="hover:text-turquoise-600 transition-colors py-2">لماذا نهفو</a>
+          <a href="#contact" class="hover:text-turquoise-600 transition-colors py-2">تواصل معنا</a>
+        </nav>
+
+        <!-- أزرار الإجراء السريع وقائمة الجوال -->
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            onclick="openInquiryModal('استفسار عام وحجز')"
+            class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-navy-900 text-white hover:bg-navy-800 transition-all shadow-sm cursor-pointer">
+            <span>اطلب خدمة</span>
+          </button>
+
+          <a
+            href="https://wa.me/249912637312?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D9%83%D8%A7%D9%84%D8%A9%20%D9%86%D9%87%D9%81%D9%88%20%D9%84%D9%84%D8%B3%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-turquoise-600 hover:bg-turquoise-500 text-white transition-all shadow-sm">
+            <!-- أيقونة واتساب -->
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.41 1.3-1.93 1.35-.52.05-1.01.25-3.41-.71-2.89-1.16-4.73-4.12-4.88-4.31-.14-.19-1.16-1.54-1.16-2.94s.73-2.09.99-2.38c.26-.29.57-.36.76-.36.19 0 .38.01.55.02.18.01.42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2.01 1.11.99 2.05 1.3 2.34 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z" />
+            </svg>
+            <span>واتساب</span>
+          </a>
+
+          <!-- زر قائمة الجوال -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            onclick="toggleMobileMenu()"
+            aria-label="فتح القائمة"
+            aria-expanded="false"
+            class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-navy-900 hover:bg-slate-100 transition-colors cursor-pointer">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- قائمة الجوال المنسدلة -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100 space-y-1">
+        <a href="#about" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-turquoise-50 hover:text-turquoise-600">من نحن</a>
+        <a href="#services" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-turquoise-50 hover:text-turquoise-600">خدماتنا</a>
+        <a href="#why-nahfo" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-turquoise-50 hover:text-turquoise-600">لماذا نهفو</a>
+        <a href="#contact" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-turquoise-50 hover:text-turquoise-600">تواصل معنا</a>
+        <div class="pt-2 px-4">
+          <button
+            type="button"
+            onclick="closeMobileMenu(); openInquiryModal('استفسار عام وحجز');"
+            class="w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-navy-900 text-white hover:bg-navy-800 transition-colors cursor-pointer">
+            إرسال طلب حجز أو استفسار
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section class="hero-pattern text-white relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- العمود النصي الرئيسي -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+            <!-- شعار الوكالة داخل الواجهة على الشاشات الصغيرة -->
+            <div class="lg:hidden flex justify-center">
+              <div class="w-32 h-24 rounded-2xl bg-white/95 border border-gold-400/40 shadow-lg p-2 flex items-center justify-center">
+                <img src="./logo.jpg" alt="شعار نهفو للسفر والسياحة" class="max-w-full max-h-full object-contain" />
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold-400/40 text-gold-300 text-xs sm:text-sm font-bold">
+              <span class="w-2 h-2 rounded-full bg-turquoise-400"></span>
+              <span>وكالة نهفو للسفر والسياحة</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-black leading-tight tracking-tight">
+              وجهتك الأقرب..
+              <span class="block text-transparent bg-clip-text bg-gradient-to-l from-gold-300 via-gold-400 to-turquoise-400 mt-1">
+                وتجربتك الأجمل
+              </span>
+            </h1>
+
+            <p class="text-lg sm:text-xl font-bold text-turquoise-300">
+              دليلك المتكامل للسفر والسياحة
+            </p>
+
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              نضع بين يديك تجربة سفر منظمة وموثوقة تبدأ من حجز تذاكر الطيران وتنظيم برامج العمرة الميسّرة وصولاً إلى استخراج الموافقات الأمنية لمصر بوضوح وسرعة متابعة.
+            </p>
+
+            <!-- أزرار الدعوة لاتخاذ إجراء -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <button
+                type="button"
+                onclick="openInquiryModal('استفسار عام وحجز')"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl text-sm sm:text-base font-extrabold bg-gradient-to-l from-gold-400 to-gold-500 text-navy-950 hover:brightness-105 transition-all shadow-gold-glow cursor-pointer">
+                <span>ابدأ طلبك الآن</span>
+                <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+
+              <a
+                href="#services"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-bold bg-white/10 hover:bg-white/15 text-white border border-white/20 transition-all">
+                <span>استعرض الخدمات</span>
+              </a>
+
+              <a
+                href="https://wa.me/249912637312?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D9%83%D8%A7%D9%84%D8%A9%20%D9%86%D9%87%D9%81%D9%88%20%D9%84%D9%84%D8%B3%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B4%D8%B1."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-bold text-turquoise-300 hover:text-white hover:bg-turquoise-600/30 border border-turquoise-400/30 transition-all">
+                <span>تواصل عبر واتساب</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- بطاقة العرض البصرية التفاعلية -->
+          <div class="lg:col-span-5">
+            <div class="bg-white/95 text-navy-900 rounded-3xl p-6 sm:p-7 shadow-2xl border border-white/40 animate-float-slow">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                <div>
+                  <span class="text-xs font-bold text-turquoise-600 block">مسارات وخدمات معتمدة</span>
+                  <h2 class="text-lg font-extrabold text-navy-900">رحلتك في خطوات واضحة</h2>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-gold-50 text-navy-900 border border-gold-400/50">
+                  متابعة مستمرة
+                </span>
+              </div>
+
+              <div class="space-y-3.5">
+                <button
+                  type="button"
+                  onclick="openInquiryModal('تذاكر الطيران')"
+                  class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-turquoise-50 border border-slate-200/70 hover:border-turquoise-400/60 transition-all text-right group cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                      </svg>
+                    </span>
+                    <div>
+                      <span class="block text-sm font-extrabold text-navy-900 group-hover:text-turquoise-700">تذاكر الطيران</span>
+                      <span class="block text-xs text-slate-500">حجز وتعديل مرن لمختلف الوجهات</span>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-turquoise-600">اطلب ←</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="openInquiryModal('برامج العمرة')"
+                  class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-turquoise-50 border border-slate-200/70 hover:border-turquoise-400/60 transition-all text-right group cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-turquoise-600 text-white flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                      </svg>
+                    </span>
+                    <div>
+                      <span class="block text-sm font-extrabold text-navy-900 group-hover:text-turquoise-700">برامج العمرة</span>
+                      <span class="block text-xs text-slate-500">تنظيم ميسّر وترتيبات مريحة</span>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-turquoise-600">اطلب ←</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="openInquiryModal('الموافقات الأمنية لمصر')"
+                  class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-turquoise-50 border border-slate-200/70 hover:border-turquoise-400/60 transition-all text-right group cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-gold-500 text-navy-950 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <span class="block text-sm font-extrabold text-navy-900 group-hover:text-turquoise-700">الموافقات الأمنية لمصر</span>
+                      <span class="block text-xs text-slate-500">تجهيز ومتابعة دقيقة وسريعة</span>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-turquoise-600">اطلب ←</span>
+                </button>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+                <span class="font-bold text-navy-900">الخرطوم – السودان</span>
+                <span class="font-semibold text-turquoise-700">+249 91 263 7312</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم من نحن والرؤية -->
+    <section id="about" class="py-16 sm:py-20 bg-white border-b border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-block text-xs sm:text-sm font-extrabold text-turquoise-600 bg-turquoise-50 px-3.5 py-1 rounded-full">
+              من نحن ورؤيتنا
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-black text-navy-900 leading-snug">
+              تنظيم سلس وخيارات تنافسية تبني ثقة المسافر
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              تُعد <strong>نهفو للسفر والسياحة</strong> وجهة عملية للمسافرين الباحثين عن الوضوح والدقة في إتمام معاملات السفر. نعمل على تبسيط الإجراءات وتقديم حلول متكاملة تجمع بين الخيارات المرنة والمتابعة المباشرة من لحظة الاستفسار وحتى إتمام الرحلة.
+            </p>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              <strong>رؤيتنا:</strong> أن نكون الخيار الأكثر موثوقية في تقديم خدمات السفر والسياحة عبر التنظيم السلس، العروض التنافسية، والالتزام الحقيقي براحة العميل.
+            </p>
+          </div>
+
+          <!-- مؤشرات الثقة والوضوح -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <span class="block text-2xl sm:text-3xl font-black text-navy-900">3</span>
+              <span class="block text-xs sm:text-sm font-bold text-slate-600 mt-1">مسارات خدمة رئيسية متكاملة</span>
+            </div>
+            <div class="p-5 rounded-2xl bg-turquoise-50/70 border border-turquoise-200/60">
+              <span class="block text-2xl sm:text-3xl font-black text-turquoise-700">100%</span>
+              <span class="block text-xs sm:text-sm font-bold text-slate-700 mt-1">وضوح في التفاصيل والخطوات</span>
+            </div>
+            <div class="p-5 rounded-2xl bg-gold-50/80 border border-gold-300/50">
+              <span class="block text-2xl sm:text-3xl font-black text-navy-900">مرونة</span>
+              <span class="block text-xs sm:text-sm font-bold text-slate-700 mt-1">عروض تنافسية وخيارات متنوعة</span>
+            </div>
+            <div class="p-5 rounded-2xl bg-navy-900 text-white">
+              <span class="block text-2xl sm:text-3xl font-black text-gold-400">متابعة</span>
+              <span class="block text-xs sm:text-sm font-bold text-slate-200 mt-1">استجابة سريعة وتواصل مباشر</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الخدمات الأساسية التفاعلي -->
+    <section id="services" class="py-16 sm:py-24 bg-[#F8FAFC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <span class="inline-block text-xs sm:text-sm font-extrabold text-turquoise-600 bg-turquoise-50 border border-turquoise-200/70 px-4 py-1 rounded-full">
+            خدماتنا الأساسية
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-navy-900">
+            اختر الخدمة لبدء طلبك مباشرة
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600">
+            اضغط على أي بطاقة خدمة لفتح نموذج الطلب السريع وتجهيز رسالة استفسار منظمة عبر واتساب.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+
+          <!-- بطاقة 1: تذاكر الطيران -->
+          <article class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-soft hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-extrabold text-navy-900 mb-2.5">تذاكر الطيران</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                إصدار وتعديل تذاكر السفر على مختلف شركات الطيران إلى وجهات متعددة مع خيارات مرنة تناسب مواعيدك وميزانيتك.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm font-semibold text-slate-700 mb-6">
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-turquoise-600"></span>
+                  <span>إصدار وتأكيد الحجوزات على مختلف الخطوط</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-turquoise-600"></span>
+                  <span>مرونة في تعديل المواعيد ومقارنة الخيارات</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="openInquiryModal('تذاكر الطيران')"
+              class="w-full py-3 px-4 rounded-xl text-sm font-extrabold bg-navy-900 hover:bg-turquoise-600 text-white transition-colors cursor-pointer">
+              طلب حجز أو استفسار طيران
+            </button>
+          </article>
+
+          <!-- بطاقة 2: برامج العمرة -->
+          <article class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-turquoise-500/40 shadow-soft hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-14 h-14 rounded-2xl bg-turquoise-600 text-white flex items-center justify-center">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                  </svg>
+                </div>
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-gold-50 text-navy-900 border border-gold-400/50">
+                  رحلات منظمة
+                </span>
+              </div>
+              <h3 class="text-xl font-extrabold text-navy-900 mb-2.5">برامج العمرة</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                تنظيم رحلات عمرة ميسّرة ومنظمة بعناية مع ترتيبات مريحة تتيح للمعتمر التركيز على أداء مناسكه بكل طمأنينة.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm font-semibold text-slate-700 mb-6">
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-turquoise-600"></span>
+                  <span>برامج ميسّرة تناسب الأفراد والعائلات</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-turquoise-600"></span>
+                  <span>تنظيم وتنسيق واضح من البداية للنهاية</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="openInquiryModal('برامج العمرة')"
+              class="w-full py-3 px-4 rounded-xl text-sm font-extrabold bg-turquoise-600 hover:bg-navy-900 text-white transition-colors cursor-pointer">
+              الاستفسار عن برامج العمرة
+            </button>
+          </article>
+
+          <!-- بطاقة 3: الموافقات الأمنية لمصر -->
+          <article class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-soft hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-gold-500 text-navy-950 flex items-center justify-center mb-5">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-extrabold text-navy-900 mb-2.5">الموافقات الأمنية لمصر</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                تجهيز ومتابعة الموافقات الأمنية للدخول إلى جمهورية مصر العربية بوضوح ودقة وسرعة مع إطلاع العميل على المستجدات.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm font-semibold text-slate-700 mb-6">
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
+                  <span>مراجعة وتجهيز البيانات بدقة ووضوح</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
+                  <span>متابعة حثيثة وسريعة لإجراءات الدخول</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="openInquiryModal('الموافقات الأمنية لمصر')"
+              class="w-full py-3 px-4 rounded-xl text-sm font-extrabold bg-navy-900 hover:bg-turquoise-600 text-white transition-colors cursor-pointer">
+              طلب موافقة أمنية لمصر
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم لماذا نهفو؟ -->
+    <section id="why-nahfo" class="py-16 sm:py-24 bg-navy-900 text-white relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <span class="inline-block text-xs sm:text-sm font-extrabold text-gold-300 bg-white/10 border border-gold-400/30 px-4 py-1 rounded-full">
+            لماذا نهفو؟
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black">
+            ركائز أساسية تجعل تجربتك أسهل وأكثر أماناً
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <!-- الركيزة 1 -->
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-turquoise-400/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-turquoise-600/20 text-turquoise-300 flex items-center justify-center mb-4 font-black text-lg">
+              01
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">سرعة الاستجابة والمتابعة</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              نحرص على الرد السريع ومتابعة طلبات الحجز والإجراءات خطوة بخطوة دون تأخير أو غموض.
+            </p>
+          </div>
+
+          <!-- الركيزة 2 -->
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-gold-400/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-gold-500/20 text-gold-300 flex items-center justify-center mb-4 font-black text-lg">
+              02
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">شفافية الأسعار وعروض مرنة</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              توضيح التفاصيل والتكاليف بوضوح مسبق مع توفير خيارات وعروض مرنة تناسب مختلف الاحتياجات.
+            </p>
+          </div>
+
+          <!-- الركيزة 3 -->
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-turquoise-400/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-turquoise-600/20 text-turquoise-300 flex items-center justify-center mb-4 font-black text-lg">
+              03
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">حلول مخصصة</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              نصمّم خيارات السفر والرحلات بما يتوافق مع وجهة كل مسافر، ومواعيده، ومتطلباته الخاصة.
+            </p>
+          </div>
+
+          <!-- الركيزة 4 -->
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-gold-400/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-gold-500/20 text-gold-300 flex items-center justify-center mb-4 font-black text-lg">
+              04
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">خدمة احترافية وأمان وموثوقية</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              التزام مهني عالٍ وصون لبيانات ومعاملات المسافرين لضمان تجربة سفر مطمئنة وموثوقة.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم التواصل والبيانات -->
+    <section id="contact" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-slate-50 border border-slate-200/80 p-6 sm:p-10">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-slate-200">
+            <div>
+              <span class="text-xs sm:text-sm font-extrabold text-turquoise-600 block mb-1">تواصل معنا</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-navy-900">قنوات التواصل المباشر مع وكالة نهفو</h2>
+            </div>
+            <button
+              type="button"
+              onclick="openInquiryModal('استفسار عام وحجز')"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl text-sm font-extrabold bg-navy-900 hover:bg-turquoise-600 text-white transition-colors cursor-pointer self-start md:self-auto">
+              <span>تعبئة نموذج طلب سريع</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-8">
+
+            <!-- واتساب / الهاتف -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/70 flex flex-col justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold text-slate-500 block">واتساب / الهاتف</span>
+                <p dir="ltr" class="text-base font-extrabold text-navy-900 mt-1 text-right">+249912637312</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="copyText('+249912637312', this)"
+                  class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-navy-900 transition-colors cursor-pointer">
+                  نسخ الرقم
+                </button>
+                <a
+                  href="https://wa.me/249912637312"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="py-2 px-3 rounded-xl text-xs font-bold bg-turquoise-600 hover:bg-turquoise-500 text-white transition-colors">
+                  مراسلة
+                </a>
+              </div>
+            </div>
+
+            <!-- البريد الإلكتروني -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/70 flex flex-col justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold text-slate-500 block">البريد الإلكتروني</span>
+                <p dir="ltr" class="text-sm sm:text-base font-extrabold text-navy-900 mt-1 text-right break-all">info@nahfotravel.com</p>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('info@nahfotravel.com', this)"
+                class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-navy-900 transition-colors cursor-pointer">
+                نسخ البريد الإلكتروني
+              </button>
+            </div>
+
+            <!-- الموقع -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/70 flex flex-col justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold text-slate-500 block">الموقع</span>
+                <p class="text-base font-extrabold text-navy-900 mt-1">الخرطوم – السودان</p>
+              </div>
+              <span class="text-xs font-semibold text-turquoise-700 bg-turquoise-50 py-2 px-3 rounded-xl text-center">
+                خدمة المسافرين والتنسيق
+              </span>
+            </div>
+
+            <!-- حساب التواصل -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/70 flex flex-col justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold text-slate-500 block">حساب التواصل</span>
+                <p dir="ltr" class="text-base font-extrabold text-navy-900 mt-1 text-right">@NahfoTravel</p>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('@NahfoTravel', this)"
+                class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-navy-900 transition-colors cursor-pointer">
+                نسخ الحساب
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- التذييل (Footer) -->
+  <footer class="bg-navy-950 text-slate-300 py-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+      <div>
+        <span class="text-base font-extrabold text-white block">نهفو للسفر والسياحة</span>
+        <span class="text-xs sm:text-sm text-gold-400 font-bold">وجهتك الأقرب.. وتجربتك الأجمل</span>
+      </div>
+      <p class="text-xs text-slate-400">
+        © <span id="yearSpan">2026</span> نهفو للسفر والسياحة — جميع الحقوق محفوظة.
+      </p>
+    </div>
+  </footer>
+
+  <!-- نافذة الطلب والاستفسار السريع التفاعلية (Modal) -->
+  <div
+    id="inquiryModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/70 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl w-full max-w-lg p-6 sm:p-7 shadow-2xl border border-slate-200 relative">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
+        <div>
+          <span class="text-xs font-extrabold text-turquoise-600 block">نموذج طلب سريع</span>
+          <h3 id="modalTitle" class="text-lg sm:text-xl font-black text-navy-900">تجهيز طلب سفر أو استفسار</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeInquiryModal()"
+          aria-label="إغلاق النافذة"
+          class="p-2 rounded-xl text-slate-500 hover:text-navy-900 hover:bg-slate-100 transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="inquiryForm" onsubmit="handleInquirySubmit(event)" class="space-y-4">
+        <div>
+          <label for="clientName" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1.5">الاسم الكريم *</label>
+          <input
+            id="clientName"
+            type="text"
+            required
+            placeholder="مثال: مصعب الحضري"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-turquoise-600 focus:ring-2 focus:ring-turquoise-500/20 outline-none text-sm text-navy-900" />
+        </div>
+
+        <div>
+          <label for="serviceType" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1.5">نوع الخدمة أو السفر *</label>
+          <select
+            id="serviceType"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-turquoise-600 focus:ring-2 focus:ring-turquoise-500/20 outline-none text-sm font-bold text-navy-900 bg-white">
+            <option value="تذاكر الطيران">تذاكر الطيران</option>
+            <option value="برامج العمرة">برامج العمرة</option>
+            <option value="الموافقات الأمنية لمصر">الموافقات الأمنية لمصر</option>
+            <option value="استفسار عام وحجز">استفسار عام وحجز</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="clientNotes" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1.5">ملاحظات أو تفاصيل الرحلة</label>
+          <textarea
+            id="clientNotes"
+            rows="3"
+            placeholder="اذكر الوجهة، التاريخ التقريبي، أو أي تفاصيل إضافية..."
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-turquoise-600 focus:ring-2 focus:ring-turquoise-500/20 outline-none text-sm text-navy-900 resize-none"></textarea>
+        </div>
+
+        <!-- معاينة ملخص الطلب والرسالة الجاهزة -->
+        <div id="inquirySummaryBox" class="hidden p-4 rounded-2xl bg-slate-50 border border-turquoise-300 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-turquoise-700">ملخص الطلب جاهز للإرسال</span>
+            <button
+              type="button"
+              onclick="copyGeneratedMessage(this)"
+              class="text-xs font-bold text-navy-900 underline hover:text-turquoise-600 cursor-pointer">
+              نسخ النص
+            </button>
+          </div>
+          <pre id="generatedMessageText" class="text-xs text-slate-700 whitespace-pre-wrap font-cairo leading-relaxed"></pre>
+          <a
+            id="whatsappSendLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-2 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-extrabold bg-turquoise-600 hover:bg-turquoise-500 text-white transition-colors">
+            <span>إرسال الطلب عبر واتساب (+249912637312)</span>
+          </a>
+        </div>
+
+        <div class="pt-2 flex items-center gap-3">
+          <button
+            type="submit"
+            class="flex-1 py-3 px-4 rounded-xl text-sm font-extrabold bg-navy-900 hover:bg-navy-800 text-white transition-colors cursor-pointer">
+            توليد ملخص الطلب
+          </button>
+          <button
+            type="button"
+            onclick="closeInquiryModal()"
+            class="py-3 px-4 rounded-xl text-sm font-bold border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer">
+            إغلاق
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // تعيين السنة الحالية تلقائياً
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    // ظل خفيف لشريط التنقل عند التمرير
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('topNav');
+      if (window.scrollY > 12) {
+        nav.classList.add('shadow-md');
+      } else {
+        nav.classList.remove('shadow-md');
+      }
+    });
+
+    // التحكم بقائمة الجوال
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      const isHidden = menu.classList.contains('hidden');
+
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        openIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+
+      menu.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+      openIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+    }
+
+    // فتح نافذة الطلب وتحديد الخدمة المختارة مسبقاً
+    function openInquiryModal(selectedService) {
+      const modal = document.getElementById('inquiryModal');
+      const serviceSelect = document.getElementById('serviceType');
+      const summaryBox = document.getElementById('inquirySummaryBox');
+
+      if (selectedService) {
+        serviceSelect.value = selectedService;
+      }
+
+      summaryBox.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('clientName').focus();
+    }
+
+    // إغلاق نافذة الطلب
+    function closeInquiryModal() {
+      const modal = document.getElementById('inquiryModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // إغلاق النافذة عند النقر على الخلفية الداكنة
+    document.getElementById('inquiryModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeInquiryModal();
+      }
+    });
+
+    // توليد ملخص الطلب ورابط واتساب الجاهز
+    function handleInquirySubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const service = document.getElementById('serviceType').value;
+      const notes = document.getElementById('clientNotes').value.trim();
+
+      const lines = [
+        'مرحباً وكالة نهفو للسفر والسياحة،',
+        `الاسم: ${name}`,
+        `الخدمة المطلوبة: ${service}`
+      ];
+
+      if (notes) {
+        lines.push(`التفاصيل / الملاحظات: ${notes}`);
+      }
+
+      const message = lines.join('\n');
+      const whatsappUrl = 'https://wa.me/249912637312?text=' + encodeURIComponent(message);
+
+      document.getElementById('generatedMessageText').textContent = message;
+      document.getElementById('whatsappSendLink').href = whatsappUrl;
+      document.getElementById('inquirySummaryBox').classList.remove('hidden');
+    }
+
+    // نسخ النصوص إلى الحافظة مع تغذية بصرية واضحة
+    function copyText(text, buttonEl) {
+      const originalLabel = buttonEl.textContent;
+
+      const showSuccess = () => {
+        buttonEl.textContent = 'تم النسخ ✓';
+        buttonEl.classList.add('bg-turquoise-600', 'text-white');
+        setTimeout(() => {
+          buttonEl.textContent = originalLabel;
+          buttonEl.classList.remove('bg-turquoise-600', 'text-white');
+        }, 1600);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(showSuccess).catch(() => fallbackCopy(text, showSuccess));
+      } else {
+        fallbackCopy(text, showSuccess);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        if (typeof onDone === 'function') onDone();
+      } catch (err) {
+        // تجاهل الخطأ بهدوء دون استخدام تنبيهات مزعجة
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function copyGeneratedMessage(buttonEl) {
+      const msg = document.getElementById('generatedMessageText').textContent;
+      copyText(msg, buttonEl);
+    }
+  </script>
+</body>
+</html>
